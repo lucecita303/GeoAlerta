@@ -5,4 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 # Datos de origen: publicar solo los extractos autorizados con su metadata.
-data/raw/
+/data/raw/*
+!/data/raw/README.md
