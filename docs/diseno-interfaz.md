@@ -20,3 +20,11 @@ python scripts/build_feria.py --grid data/processed/grid.csv --boundary data/pro
 ```
 
 El generador comprueba el encabezado, los rangos, las coordenadas únicas y que cada centro esté dentro del límite. Los valores se empaquetan con precisión de visualización (0,1 m, 0,01° y 0,0001 para índices); el CSV original sigue siendo la fuente de análisis. El HTML conserva la referencia del corte y las huellas de sus entradas. Para la feria, abre con pendiente, selecciona una barra y luego muestra el camino hacia el modelo validado en el panel final.
+
+## Recorrido del jurado
+
+El panel de preguntas guía la demostración sin requerir conexión:
+1. **¿Dónde hay más pendiente?** Activa pendiente y resalta las celdas del intervalo superior.
+2. **¿Qué mide el satélite?** Selecciona NDMI, explica la correlación con BSI y separa exploración de importancia predictiva.
+3. **¿Qué delimita la línea?** Destaca el perímetro veredal y explica por qué no se dibuja el origen del movimiento.
+4. **¿Ya predice deslizamientos?** Abre el plan de validación y diferencia el atlas actual del mapa de susceptibilidad previsto.
