@@ -1,9 +1,10 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 
-from geoalerta.visor import HEADER, escribir_visor, leer_limite, leer_predicciones
+from geoalerta.visor import HEADER, escribir_visor, leer_limite, leer_predicciones, main
 
 
 class TestVisor(unittest.TestCase):
@@ -98,3 +99,13 @@ class TestVisor(unittest.TestCase):
     def test_no_permite_escribir_sobre_las_entradas(self):
         with self.assertRaisesRegex(ValueError, "sobrescribir"):
             escribir_visor(self.salida, self.metadata, self.limite, self.salida)
+
+    def test_cli_guarda_en_results_maps(self):
+        anterior = Path.cwd()
+        try:
+            os.chdir(self.salida.parent)
+            self.assertEqual(main([]), 0)
+            self.assertTrue(Path("results/maps/geoalerta.html").is_file())
+            self.assertFalse(Path("artifacts").exists())
+        finally:
+            os.chdir(anterior)
