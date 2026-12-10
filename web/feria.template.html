@@ -32,6 +32,15 @@ h1 em{font-weight:400;color:var(--mint);white-space:normal}
 .coverage span{display:block;margin-top:6px;color:var(--muted);font-size:.78rem;line-height:1.35}
 .notice{display:flex;gap:9px;align-items:baseline;color:var(--amber);font-size:.83rem;line-height:1.45;padding:9px 13px;background:#342a2050;border:1px solid #a984514d;border-radius:9px;margin:0 0 13px}
 .notice b{white-space:nowrap}.notice span{color:#e3d9c6}
+.jury{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:11px 15px 12px;margin-bottom:13px}
+.jury-head{display:flex;gap:9px 14px;align-items:baseline;flex-wrap:wrap;margin-bottom:7px}
+.jury-head h2{font-size:.91rem;font-weight:740}
+.jury-head span{font-size:.72rem;color:var(--muted)}
+.jury-options{display:flex;flex-wrap:wrap;gap:6px}
+.jury-options button{font-size:.78rem;padding:7px 10px}
+.jury-response{display:flex;gap:5px 10px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.jury-response p{font-size:.81rem;color:var(--muted);line-height:1.4;max-width:84ch}
+.jury-response a{font-size:.76rem;white-space:nowrap}
 .atlas{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:13px;align-items:stretch}
 .card{position:relative;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 30px #040b0c3a;overflow:hidden}
 .card-head{padding:15px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
@@ -117,6 +126,19 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
   </section>
   <p class="notice"><b>Modo exploración</b><span>Las celdas muestran observaciones ambientales. No indican susceptibilidad, estabilidad del terreno ni una alerta.</span></p>
 
+  <section id="jury" class="jury" aria-labelledby="jury-title" hidden>
+    <div class="jury-head"><h2 id="jury-title">Preguntas del jurado</h2><span>Mira la respuesta y compruébala en el mapa.</span></div>
+    <div class="jury-options" role="group" aria-label="Preguntas guiadas">
+      <button class="control" type="button" data-question="pendiente" aria-pressed="false">¿Dónde hay más pendiente?</button>
+      <button class="control" type="button" data-question="satelite" aria-pressed="false">¿Qué mide el satélite?</button>
+      <button class="control" type="button" data-question="limite" aria-pressed="false">¿Qué delimita la línea?</button>
+      <button class="control" type="button" data-question="modelo" aria-pressed="false">¿Ya predice deslizamientos?</button>
+    </div>
+    <div class="jury-response">
+      <p id="jury-answer" role="status" aria-atomic="true">Elige una pregunta para que el atlas te muestre la evidencia.</p>
+      <a id="jury-jump" href="#explorar" hidden>Ver mapa y gráfica ↓</a>
+    </div>
+  </section>
   <section id="explorar" class="atlas" aria-label="Explorador ambiental">
     <article id="map-card" class="card map-card" aria-labelledby="map-title" aria-busy="true">
       <header class="card-head"><div><div class="eyebrow">01 / territorio</div><h2 id="map-title">Mapa ambiental</h2></div><span class="pill">Cuadrícula de 30 m</span></header>
@@ -156,7 +178,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
   <p id="load-status" class="caption" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Cargando mapa y gráficas.</p>
   <p id="failure" role="status" hidden>No fue posible cargar la cuadrícula. Puedes consultar los datos y las fuentes más abajo.</p>
   <noscript><style>.skeleton{display:none!important}</style><p class="notice">Activa JavaScript en tu navegador para explorar el mapa y las gráficas.</p></noscript>
-  <details class="roadmap">
+  <details id="roadmap" class="roadmap">
     <summary>Cómo se convertirá en un mapa de susceptibilidad</summary>
     <div class="flow">
       <section><h3>01 · Verificar eventos</h3><p>Confirmar el punto de origen y la fecha sin usar el perímetro de la vereda como etiqueta.</p></section>
@@ -186,7 +208,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     {label:"Suelo expuesto", unit:"", digits:3, factor:10000, about:"BSI: contraste espectral útil para explorar suelo expuesto; requiere interpretación local."}
   ];
   const nf = new Intl.NumberFormat("es-CO");
-  let data, rows, spec, variable=1, selected=-1, drawState=null;
+  let data, rows, spec, variable=1, selected=-1, drawState=null, activeQuestion=null;
   const map=$("map"), viewport=$("viewport"), tip=$("map-tip");
   const val = (n,d=variable) => new Intl.NumberFormat("es-CO",{maximumFractionDigits:defs[d].digits}).format(n) + defs[d].unit;
   function finishLoading() {
@@ -251,7 +273,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       el.type="button";el.title=describeBin(i);el.disabled=count===0;
       el.setAttribute("aria-label",describeBin(i));el.setAttribute("aria-pressed","false");
       bar.style.setProperty("--bar", Math.max(2,100*count/max)+"%");
-      el.append(bar);el.addEventListener("click",()=>applyFilter(selected===i?-1:i));
+      el.append(bar);el.addEventListener("click",()=>{clearQuestion();applyFilter(selected===i?-1:i);});
       box.append(el);
     });
   }
@@ -296,7 +318,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       ctx.closePath();
     }
     ctx.fillStyle="#2a4243";ctx.fill("evenodd");
-    ctx.strokeStyle="#f1d099";ctx.lineWidth=1.45;ctx.stroke();
+    ctx.strokeStyle="#f1d099";ctx.lineWidth=activeQuestion==="limite"?3.2:1.45;ctx.stroke();
     const points=[], size=Math.max(1.15,Math.min(3.7,s*.00022));
     rows.forEach((p,i)=>{
       const [x,y]=project(p.x,p.y), v=p.values[variable];
@@ -307,6 +329,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       ctx.fillRect(x-d/2,y-d/2,d,d);points.push({x,y,v});
     });
     ctx.globalAlpha=1;
+    if(selected>=0 && spec.bins[selected]<=50){
+      ctx.strokeStyle="#ffe2ac";ctx.lineWidth=1.05;
+      ctx.beginPath();
+      points.forEach((p,i)=>{
+        if(spec.index[i]===selected){
+          const r=2.6;
+          ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);
+        }
+      });
+      ctx.stroke();
+    }
     $("scale-bar").style.width=Math.max(1,s*500/111000)+"px";
     map.setAttribute("aria-label","Mapa de "+defs[variable].label.toLowerCase()+" en Monteadentro, de "+val(spec.min)+" a "+val(spec.max)+". "+nf.format(selected<0?rows.length:spec.bins[selected])+" celdas "+(selected<0?"observadas.":"resaltadas."));
     drawState={points,w,h};
@@ -324,6 +357,54 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     tip.style.top=Math.min(drawState.h-10,Math.max(y,52))+"px";
     tip.hidden=false;
   }
+  function clearQuestion(){
+    if(activeQuestion===null) return;
+    activeQuestion=null;
+    for(const button of $("jury").querySelectorAll("[data-question]")) button.setAttribute("aria-pressed","false");
+    $("jury-answer").textContent="Exploración libre. Puedes volver a elegir una pregunta.";
+    $("jury-jump").hidden=true;
+  }
+  function correlation(a,b){
+    const n=rows.length;
+    let sx=0,sy=0,sxx=0,syy=0,sxy=0;
+    for(const row of rows){
+      const x=row.values[a],y=row.values[b];
+      sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;
+    }
+    const d=Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy));
+    return d>0?(n*sxy-sx*sy)/d:null;
+  }
+  function guide(which){
+    activeQuestion=which;
+    for(const button of $("jury").querySelectorAll("[data-question]")){
+      button.setAttribute("aria-pressed",String(button.dataset.question===which));
+    }
+    const jump=$("jury-jump");jump.hidden=false;
+    jump.href=which==="modelo"?"#roadmap":"#explorar";
+    jump.textContent=which==="modelo"?"Ver el plan ↓":"Ver mapa y gráfica ↓";
+    let answer;
+    if(which==="pendiente"){
+      setVariable(1,true);
+      let i=spec.bins.length-1;
+      while(i>0&&!spec.bins[i]) i--;
+      applyFilter(i);
+      answer=describeBin(i)+" resaltadas. Son las pendientes más altas observadas en este corte, no zonas de riesgo.";
+    }else if(which==="satelite"){
+      setVariable(3,true);
+      const r=correlation(3,4);
+      const corr=r===null?"": " Con el índice de suelo expuesto (BSI) muestra una correlación de "+new Intl.NumberFormat("es-CO",{maximumFractionDigits:3}).format(r)+".";
+      answer="El NDMI ayuda a observar humedad de la vegetación."+corr+" Aún falta comprobar qué índices mejoran la predicción en laderas nuevas.";
+    }else if(which==="limite"){
+      setVariable(variable,true);
+      answer="El borde ámbar delimita la vereda Monteadentro según el IDEAM. No delimita un deslizamiento: el reporte de El Piñuela no identifica el punto donde empezó.";
+    }else{
+      if(selected!==-1) applyFilter(-1);
+      else draw();
+      $("roadmap").open=true;
+      answer="Todavía no. El atlas muestra observaciones, no predicciones. El siguiente paso es confirmar la fecha y el origen de los eventos y probar el modelo en laderas que no haya visto.";
+    }
+    $("jury-answer").textContent=answer;
+  }
   function initialize(){
     try {
       data=JSON.parse($("snapshot").textContent);rows=decode(data);
@@ -335,9 +416,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       $("source-grid").href="https://github.com/lucecita303/GeoAlerta/blob/"+data.ref+"/data/processed/metadata.md";
       defs.forEach((d,i)=>{
         const b=document.createElement("button");b.className="control";b.type="button";b.textContent=d.label;
-        b.addEventListener("click",()=>setVariable(i,true));$("variables").append(b);
+        b.addEventListener("click",()=>{clearQuestion();setVariable(i,true);});$("variables").append(b);
       });
-      $("clear").addEventListener("click",()=>applyFilter(-1));
+      $("clear").addEventListener("click",()=>{clearQuestion();applyFilter(-1);});
+      for(const button of $("jury").querySelectorAll("[data-question]")) {
+        button.addEventListener("click",()=>guide(button.dataset.question));
+      }
+      $("jury").hidden=false;
       viewport.addEventListener("pointermove",showTip);
       viewport.addEventListener("pointerleave",()=>{tip.hidden=true;});
       for(const id of ["map","legend-wrap","chart-panel"]) $(id).hidden=false;
