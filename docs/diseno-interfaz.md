@@ -1,0 +1,22 @@
+# Vista de feria: diseño y datos
+
+[Abrir el HTML de feria](../results/maps/geoalerta-feria.html). Para usarlo fuera de GitHub, descárgalo con **Download raw file** y ábrelo en el navegador. El mapa y las gráficas funcionan sin servidor ni conexión; solo los enlaces a fuentes salen a internet. El [visor Folium original](../results/maps/geoalerta.html) sigue disponible.
+
+## Decisiones visuales
+
+- **El mapa cuenta la historia.** Un panel de territorio acompaña a otro de lectura: al cambiar variable se actualizan mapa, leyenda e histograma; seleccionar una barra resalta las celdas correspondientes. El recorrido reproduce el vínculo mapa–narrativa de los [sidecars de ArcGIS StoryMaps](https://storymaps.arcgis.com/stories/82509aafc8ba435f8c1264122d299763).
+- **Color con un significado estable.** La luminosidad de la rampa turquesa representa valores de menor a mayor, como en una [paleta secuencial ColorBrewer](https://colorbrewer2.org/learnmore/schemes.html). El ámbar marca el límite, la selección o una aclaración identificada con texto. No se usa rojo/verde para clasificar las áreas. Etiquetas, unidades, borde y estado de selección acompañan al color, en línea con la [guía WCAG sobre uso del color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+- **Movimiento con un propósito.** Una transición breve de opacidad acompaña los cambios de capa; no hay animaciones que simulen un evento. Se respeta la preferencia de [movimiento reducido](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html). Referencia: [movimiento en Material 3](https://m3.material.io/styles/motion/overview/how-it-works).
+- **Skeleton, no espera fabricada.** Los marcadores reservan el espacio del mapa y el gráfico mientras se leen y dibujan los datos integrados. Se retiran al terminar la preparación; los paneles exponen su estado con `aria-busy`. Si falla la carga, aparece un mensaje en vez de quedar un esqueleto indefinido. [Patrones de carga, IBM Carbon](https://www.carbondesignsystem.com/building-blocks/core/patterns/loading).
+
+## Procedencia y reproducción
+
+La vista representa las 4.804 celdas del [corte ambiental documentado por Felipe](https://github.com/lucecita303/GeoAlerta/tree/78595c2dd3e7fee55f7c2794424fa8ba94a5de46/data/processed): 4.804 de 11.849 centros de celda candidatos. Los gráficos son distribuciones de las observaciones, no resultados de entrenamiento. El límite veredal es de referencia y no delimita un deslizamiento. No se usa cartografía base ni se publican ubicaciones de eventos inferidas.
+
+Desde la raíz del repositorio, con `grid.csv` y `pilot_boundary.geojson` de ese corte:
+
+```bash
+python scripts/build_feria.py --grid data/processed/grid.csv --boundary data/processed/pilot_boundary.geojson --centros-candidatos 11849 --source-ref 78595c2dd3e7fee55f7c2794424fa8ba94a5de46
+```
+
+El generador comprueba el encabezado, los rangos, las coordenadas únicas y que cada centro esté dentro del límite. Los valores se empaquetan con precisión de visualización (0,1 m, 0,01° y 0,0001 para índices); el CSV original sigue siendo la fuente de análisis. El HTML conserva la referencia del corte y las huellas de sus entradas. Para la feria, abre con pendiente, selecciona una barra y luego muestra el camino hacia el modelo validado en el panel final.
