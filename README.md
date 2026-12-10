@@ -21,18 +21,17 @@ python -m geoalerta.visor
 
 Abre `results/maps/geoalerta.html` en el navegador. También puedes descargar el [HTML de referencia generado](results/maps/geoalerta.html) desde GitHub con **Download raw file**. Sin CSV de predicciones, el visor muestra una vista municipal de referencia, con el límite del piloto solo si hay un GeoJSON validado. Las teselas y los recursos que carga el mapa pueden requerir conexión a internet. Consulta `python -m geoalerta.visor --help` para las opciones de ejecución.
 
-La ruta de intercambio acordada es `data/processed/`. Para indicar rutas explícitas:
+La ruta de intercambio acordada es `data/processed/`. Para generar una salida separada con predicciones verificadas:
 
 ```bash
-python -m geoalerta.visor --predictions data/processed/predictions.csv --metadata data/processed/metadata.md --boundary data/processed/pilot_boundary.geojson --output results/maps/geoalerta.html
+python -m geoalerta.visor --strict --predictions data/processed/predictions.csv --metadata data/processed/metadata.md --boundary data/processed/pilot_boundary.geojson --output results/maps/geoalerta-resultados.html
 ```
 
 Incluye `--boundary` solo si tienes un GeoJSON validado. Cuando existe `predictions.csv`, se exige `metadata.md` no vacío y en UTF-8. El programa verifica estructura y presencia; el equipo verifica procedencia, calidad y autorización de publicación.
 
-Para exigir predicciones durante la revisión final y correr las pruebas del visor:
+Para correr las pruebas del visor:
 
 ```bash
-python -m geoalerta.visor --strict
 python -m unittest discover -s tests -v
 ```
 
