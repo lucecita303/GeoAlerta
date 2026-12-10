@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>GeoAlerta IA | Atlas de Monteadentro</title>
 <style>
-:root{--bg:#101a1b;--surface:#182728;--line:#365051;--text:#f4f5ea;--muted:#b7ccc7;--mint:#85eed3;--amber:#f1d099;--shadow:#0a1213;--radius:16px;font-family:system-ui,sans-serif}
+:root{--bg:#101a1b;--surface:#182728;--line:#365051;--text:#f4f5ea;--muted:#b7ccc7;--mint:#85eed3;--amber:#f1d099;--shadow:#0a1213;--radius:16px;--low:#72d9a5;--mid:#f3cf65;--high:#ff8986;--boundary:#e5ebf4;font-family:system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;color:var(--text);background:radial-gradient(75rem 42rem at 94% 3%,#23414355,transparent 65%),var(--bg)}
 button,a{font:inherit}
@@ -58,8 +58,8 @@ canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
 .mapfoot{display:grid;gap:10px;padding:13px 16px;font-size:.76rem;color:var(--muted);border-top:1px solid var(--line)}
 .legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .legend strong{color:var(--text)}
-.legend .ramp{width:min(22vw,128px);height:9px;border-radius:4px;background:linear-gradient(90deg,#315e5c,#52a8a1,#9bf4da)}
-.frame{display:inline-block;width:16px;height:9px;border:1px solid var(--amber);margin-right:3px}
+.legend .ramp{width:min(22vw,128px);height:9px;border-radius:4px;background:linear-gradient(90deg,#214f69,#489cc6,#aae4ff)}
+.frame{display:inline-block;width:16px;height:9px;border:1px solid var(--boundary);margin-right:3px}
 .map-tip{position:absolute;z-index:3;min-width:108px;border:1px solid var(--mint);border-radius:8px;padding:5px 8px;background:#122122;color:var(--text);font-size:.75rem;pointer-events:none;transform:translate(12px,-38px)}
 .panel{padding:14px 16px 16px}
 .controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
@@ -108,6 +108,46 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media(max-width:720px){.atlas,.hero{grid-template-columns:1fr}.hero{gap:10px;padding-bottom:15px}.coverage{margin:5px 0;display:flex;gap:10px;align-items:center;padding:4px 10px}.coverage span{margin:0}.viewport{min-height:365px}.top{min-height:56px}.notice{display:block}.notice b{display:block}.flow{grid-template-columns:1fr}.card-head{padding-inline:13px}}
 @media(max-width:410px){.viewport{min-height:315px}.hero{padding-top:20px}.mapfoot{padding-inline:11px}.top .pill{font-size:.63rem;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.hero-actions{display:flex;gap:9px 15px;flex-wrap:wrap;margin-top:13px}
+.hero-actions a{font-size:.85rem;font-weight:650}
+.modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.modes .control[aria-pressed=true]{background:#d6eeff;border-color:#d6eeff;color:#15232d}
+.map-mode-label{position:absolute;z-index:1;top:13px;left:13px;background:#172429;color:#f4f5ea;border:1px solid #63747a;border-radius:6px;padding:4px 9px;font-size:.69rem;font-weight:750;pointer-events:none}
+.map-mode-label.demo{border-color:var(--mid);color:var(--mid)}
+.classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.classes button,.cap{background:#182425;color:inherit;border:1px solid #496164;border-top:3px solid var(--tone);border-radius:8px;padding:7px 9px;text-align:left;min-width:0}
+.classes button:hover,.classes button[aria-pressed=true]{background:#2a3c3f;outline:1px solid var(--tone)}
+.classes button:focus-visible{outline:3px solid #e5ebf4;outline-offset:2px}
+.classes strong,.cap strong{display:block;font-size:.77rem;color:var(--tone);line-height:1.3}
+.classes small,.cap span{display:block;color:var(--muted);font-size:.73rem;margin-top:3px;line-height:1.4}
+.tone-0{--tone:var(--low)}
+.tone-1{--tone:var(--mid)}
+.tone-2{--tone:var(--high)}
+.hatch{display:inline-block;width:13px;height:10px;background:repeating-linear-gradient(135deg,#405158 0 2px,#849299 2px 3px,#405158 3px 5px);margin-right:3px}
+.map-note{line-height:1.4}
+.hist.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hist.three button i{background:var(--tone)}
+.hist.three button[aria-pressed=true] i{background:var(--tone);outline:2px solid #fff;outline-offset:-2px}
+.architecture{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:clamp(16px,3vw,28px)}
+.arch-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.arch-top h2{font-family:Georgia,serif;font-size:clamp(1.75rem,4vw,2.6rem);font-weight:400;letter-spacing:-.04em;line-height:1.14;margin:3px 0 5px}
+.arch-top .caption{max-width:78ch}
+.pipeline{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;padding:0;margin:0 0 13px;counter-reset:stage}
+.pipeline li{position:relative;counter-increment:stage;display:flex}
+.pipeline li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:#a9c1c6;font-size:.88rem}
+.stage{background:#1c2e32;border:1px solid #4b646a;border-radius:10px;color:var(--text);width:100%;padding:10px;text-align:left;line-height:1.3}
+.stage::before{content:"0" counter(stage);font-size:.73rem;font-weight:800;color:#9fd6e8;display:block;margin-bottom:8px;letter-spacing:.12em}
+.stage strong,.stage span{display:block}.stage span{margin-top:5px;font-size:.74rem;color:var(--muted)}
+.stage:hover,.stage[aria-pressed=true]{border-color:#a1dff7;background:#273d45}
+.stage .planned{color:var(--mid)}
+.stage-details{padding:12px;background:#142327;border:1px solid var(--line);border-radius:10px;display:grid;gap:6px;margin-bottom:16px}
+.stage-details a{font-size:.82rem;width:fit-content}
+.signal{border-top:1px solid var(--line);padding-top:13px}
+.signal h3{font-size:1rem;margin-bottom:4px}
+.signal p{margin-bottom:9px}
+@media(max-width:850px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline li:nth-child(2)::after{display:none}}
+@media(max-width:520px){.pipeline{grid-template-columns:1fr;gap:12px}.pipeline li:not(:last-child)::after{content:"↓";display:block;right:50%;top:auto;bottom:-14px;transform:none;font-size:.72rem}.classes strong,.classes small,.cap strong,.cap span{font-size:.7rem}.classes button,.cap{padding:6px}.map-mode-label{font-size:.63rem}}
 </style>
 </head>
 <body>
@@ -121,10 +161,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
   <section class="hero" aria-labelledby="titulo">
     <div><div class="kicker">Monteadentro · Pamplona, Norte de Santander</div>
     <h1 id="titulo">El terreno, <em>antes de predecir.</em></h1>
-    <p>Explora las variables medidas en la vereda y descubre cómo se distribuyen en el terreno.</p></div>
+    <p>De las variables medidas en Monteadentro a una propuesta para priorizar la revisión de laderas.</p><nav class="hero-actions" aria-label="Secciones de la demostración"><a href="#explorar">Explorar el mapa ↓</a><a href="#arquitectura">Ver arquitectura ↓</a></nav></div>
     <div class="coverage"><strong id="coverage">…</strong><span id="coverage-desc">Calculando la cobertura de la cuadrícula</span></div>
   </section>
-  <p class="notice"><b>Modo exploración</b><span>Las celdas muestran observaciones ambientales. No indican susceptibilidad, estabilidad del terreno ni una alerta.</span></p>
+  <p class="notice"><b>Prototipo académico</b><span>Este visor no emite alertas reales. El semáforo ilustra la interfaz con datos de pendiente, sin estimar riesgo ni declarar zonas seguras.</span></p>
 
   <section id="jury" class="jury" aria-labelledby="jury-title" hidden>
     <div class="jury-head"><h2 id="jury-title">Preguntas del jurado</h2><span>Mira la respuesta y compruébala en el mapa.</span></div>
@@ -132,6 +172,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       <button class="control" type="button" data-question="pendiente" aria-pressed="false">¿Dónde hay más pendiente?</button>
       <button class="control" type="button" data-question="satelite" aria-pressed="false">¿Qué mide el satélite?</button>
       <button class="control" type="button" data-question="limite" aria-pressed="false">¿Qué delimita la línea?</button>
+      <button class="control" type="button" data-question="semaforo" aria-pressed="false">¿Qué significan los colores?</button>
       <button class="control" type="button" data-question="modelo" aria-pressed="false">¿Ya predice deslizamientos?</button>
     </div>
     <div class="jury-response">
@@ -141,16 +182,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
   </section>
   <section id="explorar" class="atlas" aria-label="Explorador ambiental">
     <article id="map-card" class="card map-card" aria-labelledby="map-title" aria-busy="true">
-      <header class="card-head"><div><div class="eyebrow">01 / territorio</div><h2 id="map-title">Mapa ambiental</h2></div><span class="pill">Cuadrícula de 30 m</span></header>
+      <header class="card-head"><div><div class="eyebrow">01 / territorio</div><h2 id="map-title">Mapa ambiental</h2></div><div class="modes" id="modes" role="group" aria-label="Modo del mapa" hidden>
+      <button id="demo-mode" class="control" type="button" aria-pressed="true">Semáforo demo</button>
+      <button id="data-mode" class="control" type="button" aria-pressed="false">Variables</button>
+    </div></header>
       <div id="viewport" class="viewport">
         <canvas id="map" role="img" aria-label="Mapa ambiental de referencia de Monteadentro" hidden>Mapa ambiental de referencia de Monteadentro.</canvas>
         <div class="north" aria-hidden="true"><b>↑</b>N</div><div class="scale" aria-hidden="true"><i id="scale-bar"></i>500 m aprox.</div>
         <div id="map-tip" class="map-tip" hidden></div>
+        <span id="mode-badge" class="map-mode-label" hidden></span>
         <div id="map-skeleton" class="skeleton map-shell" aria-hidden="true"><div class="skel-shape"></div><div class="loading-line"></div></div>
       </div>
       <div id="legend-wrap" class="mapfoot" hidden>
-        <div class="legend"><strong id="legend-title">Pendiente</strong><span id="map-min">−</span><i class="ramp" aria-hidden="true"></i><span id="map-max">−</span></div>
-        <div><i class="frame" aria-hidden="true"></i> Límite veredal de referencia · Sin puntos: no hay datos en este corte.</div>
+        <div id="environment-legend" class="legend"><strong id="legend-title">Pendiente</strong><span id="map-min">−</span><i class="ramp" aria-hidden="true"></i><span id="map-max">−</span></div>
+        <div id="signal-legend" class="classes" role="group" aria-label="Grupos de pendiente; selecciona para resaltar" hidden></div>
+        <p id="map-note" class="map-note" hidden>El semáforo solo compara pendientes dentro del corte. No indica riesgo, vulnerabilidad o seguridad.</p>
+        <div><i class="frame" aria-hidden="true"></i> Límite veredal · <i class="hatch" aria-hidden="true"></i> Sin datos en el corte · Celdas de 30 m</div>
       </div>
     </article>
     <article id="chart-card" class="card" aria-labelledby="chart-title" aria-busy="true">
@@ -163,7 +210,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
           <div class="stat"><span>Mediana</span><strong id="stat-mid">−</strong></div>
           <div class="stat"><span>Máximo</span><strong id="stat-max">−</strong></div>
         </div>
-        <div class="chart-head"><h3>Histograma</h3><span>Frecuencia de celdas</span></div>
+        <div class="chart-head"><h3 id="chart-kind">Histograma</h3><span>Frecuencia de celdas</span></div>
         <div class="chart-plot"><div class="freq-axis" aria-hidden="true"><span id="freq-max"></span><span id="freq-mid"></span><span>0</span></div><div class="hist" id="histogram" role="group" aria-label="Intervalos del histograma; selecciona uno para resaltar sus celdas"></div></div>
         <div class="axis" aria-hidden="true"><span id="axis-min">−</span><span id="axis-max">−</span></div>
         <p id="chart-status" class="chart-status" aria-live="polite">Selecciona una barra para ver sus celdas en el mapa.</p>
@@ -178,6 +225,32 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
   <p id="load-status" class="caption" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Cargando mapa y gráficas.</p>
   <p id="failure" role="status" hidden>No fue posible cargar la cuadrícula. Puedes consultar los datos y las fuentes más abajo.</p>
   <noscript><style>.skeleton{display:none!important}</style><p class="notice">Activa JavaScript en tu navegador para explorar el mapa y las gráficas.</p></noscript>
+  <section class="architecture" id="arquitectura" aria-labelledby="arch-title">
+    <header class="arch-top"><div><div class="eyebrow">03 / arquitectura</div>
+      <h2 id="arch-title">Del terreno al visor</h2>
+      <p class="caption">El jurado puede seguir el recorrido y ver qué ya funciona y qué debe verificarse antes de publicar un mapa de susceptibilidad.</p></div>
+      <span class="pill">Flujo de datos · GeoAlerta IA</span>
+    </header>
+    <ol class="pipeline" aria-label="Etapas de la arquitectura">
+      <li><button class="stage" type="button" data-stage="0" aria-pressed="true" aria-controls="stage-details"><strong>Capturar</strong><span>Límite, relieve e imágenes</span><span>Datos disponibles</span></button></li>
+      <li><button class="stage" type="button" data-stage="1" aria-pressed="false" aria-controls="stage-details"><strong>Preparar y explorar</strong><span>Celdas de 30 m · EDA</span><span>Exploración disponible</span></button></li>
+      <li><button class="stage" type="button" data-stage="2" aria-pressed="false" aria-controls="stage-details"><strong>Entrenar y validar</strong><span>Modelos base · bloques espaciales</span><span class="planned">Validación local pendiente</span></button></li>
+      <li><button class="stage" type="button" data-stage="3" aria-pressed="false" aria-controls="stage-details"><strong>Visualizar</strong><span>Mapa · gráfica · semáforo</span><span>Visor disponible · salida ML pendiente</span></button></li>
+    </ol>
+    <div class="stage-details" id="stage-details">
+      <p class="caption" id="stage-text" role="status">El límite IDEAM, el relieve y Sentinel-2 alimentan la cuadrícula. El inventario de eventos se verifica por separado.</p>
+      <a id="stage-link" href="#explorar" data-view="data">Ver límite y capas observadas ↑</a>
+    </div>
+    <div class="signal">
+      <h3>Semáforo previsto para el visor</h3>
+      <p class="caption">Se aplicará a susceptibilidad solo después de validar los resultados. En la demostración, el color representa tres grupos de pendiente ya observada.</p>
+      <div class="classes">
+        <div class="cap tone-0"><strong>● Verde · Baja</strong><span>Seguimiento habitual; no significa que la zona sea segura.</span></div>
+        <div class="cap tone-1"><strong>◆ Amarillo · Media</strong><span>Zona potencialmente vulnerable; revisar con otras fuentes.</span></div>
+        <div class="cap tone-2"><strong>▲ Rojo · Alta</strong><span>Priorizar la revisión. No es una alerta oficial.</span></div>
+      </div>
+    </div>
+  </section>
   <details id="roadmap" class="roadmap">
     <summary>Cómo se convertirá en un mapa de susceptibilidad</summary>
     <div class="flow">
@@ -198,7 +271,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
-  const palette = [[49,94,92],[82,168,161],[155,244,218]];
+  const palette = [[33,79,105],[72,156,198],[170,228,255]];
+  const names=["Menor pendiente","Pendiente intermedia","Mayor pendiente"];
+  const symbols=["●","◆","▲"];
+  const mapColors=[0,1,2].map(i=>getComputedStyle(document.documentElement).getPropertyValue(["--low","--mid","--high"][i]).trim());
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const defs = [
     {label:"Elevación", unit:" m", digits:0, factor:10, about:"Altura del terreno sobre el nivel del mar."},
@@ -208,7 +284,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     {label:"Suelo expuesto", unit:"", digits:3, factor:10000, about:"BSI: contraste espectral útil para explorar suelo expuesto; requiere interpretación local."}
   ];
   const nf = new Intl.NumberFormat("es-CO");
-  let data, rows, spec, variable=1, selected=-1, drawState=null, activeQuestion=null;
+  let data, rows, spec, variable=1, selected=-1, drawState=null, activeQuestion=null, demo=true, demoBounds;
   const map=$("map"), viewport=$("viewport"), tip=$("map-tip");
   const val = (n,d=variable) => new Intl.NumberFormat("es-CO",{maximumFractionDigits:defs[d].digits}).format(n) + defs[d].unit;
   function finishLoading() {
@@ -245,6 +321,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     return result;
   }
   function currentBins(){
+    if(demo){
+      const v=rows.map(r=>r.values[1]).sort((a,b)=>a-b);
+      const low=v[0], high=v[v.length-1];
+      const cut1=v[Math.ceil(v.length/3)-1], cut2=v[Math.ceil(2*v.length/3)-1];
+      demoBounds=[cut1,cut2];
+      const bins=[0,0,0],index=rows.map(r=>{
+        const n=r.values[1],i=n<=cut1?0:n<=cut2?1:2;
+        bins[i]++;return i;
+      });
+      return {min:low,max:high,median:(v[Math.floor((v.length-1)/2)]+v[Math.ceil((v.length-1)/2)])/2,bins,index};
+    }
     const v=rows.map(r=>r.values[variable]).sort((a,b)=>a-b);
     const min=v[0], max=v[v.length-1];
     const midpoint=(v[Math.floor((v.length-1)/2)]+v[Math.ceil((v.length-1)/2)])/2;
@@ -254,7 +341,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       bins[b]++;index[i]=b;});
     return {min,max,median:midpoint,step,bins,index};
   }
+  function demoRange(i){
+    const f=n=>new Intl.NumberFormat("es-CO",{maximumFractionDigits:2}).format(n)+"°";
+    const [a,b]=demoBounds.map(f);
+    return i===0?"Hasta "+a:i===1?"> "+a+" a "+b:"> "+b;
+  }
   function describeBin(i){
+    if(demo) return names[i]+" · "+demoRange(i)+": "+nf.format(spec.bins[i])+" celdas";
     const lo=spec.min+spec.step*i, hi=i===9?spec.max:spec.min+spec.step*(i+1);
     return "De "+val(lo)+" a "+val(hi)+": "+nf.format(spec.bins[i])+" celdas";
   }
@@ -263,35 +356,54 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     $("stat-mid").textContent=val(spec.median);
     $("stat-max").textContent=$("map-max").textContent=$("axis-max").textContent=val(spec.max);
     $("legend-title").textContent=defs[variable].label;
-    $("meaning").textContent=defs[variable].about;
+    $("meaning").textContent=demo?"Tres grupos por terciles de pendiente en el corte, con empates en el mismo rango. No son umbrales de peligro.":defs[variable].about;
+    $("chart-kind").textContent=demo?"Celdas por grupo de pendiente":"Histograma";
+    $("map-title").textContent=demo?"Semáforo de pendiente":"Mapa ambiental";
+    $("mode-badge").textContent=demo?"DEMOSTRACIÓN · NO ES RIESGO":"OBSERVACIONES AMBIENTALES";
+    $("mode-badge").classList.toggle("demo",demo);
+    $("environment-legend").hidden=demo;
+    $("signal-legend").hidden=!demo;
+    $("map-note").hidden=!demo;
+    $("demo-mode").setAttribute("aria-pressed",String(demo));
+    $("data-mode").setAttribute("aria-pressed",String(!demo));
     const box=$("histogram"), peak=Math.max(...spec.bins,1);
     const max=Math.ceil(peak/20)*20;
     $("freq-max").textContent=nf.format(max); $("freq-mid").textContent=nf.format(max/2);
-    box.replaceChildren();
+    const legend=$("signal-legend");
+    legend.replaceChildren();box.replaceChildren();
+    box.classList.toggle("three",demo);
+    box.setAttribute("aria-label",demo?"Grupos de pendiente; selecciona uno para resaltar sus celdas":"Intervalos del histograma; selecciona uno para resaltar sus celdas");
     spec.bins.forEach((count,i)=>{
       const el=document.createElement("button"), bar=document.createElement("i");
       el.type="button";el.title=describeBin(i);el.disabled=count===0;
       el.setAttribute("aria-label",describeBin(i));el.setAttribute("aria-pressed","false");
       bar.style.setProperty("--bar", Math.max(2,100*count/max)+"%");
       el.append(bar);el.addEventListener("click",()=>{clearQuestion();applyFilter(selected===i?-1:i);});
+      if(demo){
+        el.classList.add("tone-"+i);
+        const toggle=document.createElement("button"), label=document.createElement("strong"), desc=document.createElement("small");
+        toggle.type="button";toggle.className="tone-"+i;toggle.setAttribute("aria-label",describeBin(i));toggle.setAttribute("aria-pressed","false");toggle.disabled=count===0;
+        label.textContent=symbols[i]+" "+names[i];desc.textContent=demoRange(i)+" · "+nf.format(count);
+        toggle.append(label,desc);toggle.addEventListener("click",()=>{clearQuestion();applyFilter(selected===i?-1:i);});legend.append(toggle);
+      }
       box.append(el);
     });
   }
   function applyFilter(i){
     selected=i;
-    $("histogram").querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+    for(const id of ["histogram","signal-legend"]) $(id).querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
     const clear=$("clear"), wantsFocus=clear===document.activeElement;
     clear.hidden=i<0;
-    if(i<0 && wantsFocus) $("variables").querySelector('[aria-pressed="true"]').focus();
+    if(i<0 && wantsFocus) (demo?$("demo-mode"):$("variables").querySelector('[aria-pressed="true"]')).focus();
     $("chart-status").textContent=i>=0?describeBin(i)+" resaltadas. Pulsa la misma barra para limpiar el filtro.":
-      "Selecciona una barra para ver sus celdas en el mapa.";
+      (demo?"Selecciona un grupo o una barra para resaltar sus celdas.":"Selecciona una barra para ver sus celdas en el mapa.");
     tip.hidden=true;
     draw();
   }
-  function setVariable(i, animate){
-    variable=i;
+  function setVariable(i, animate, asDemo=false){
+    demo=asDemo;variable=i;
     selected=-1;
-    $("variables").querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+    $("variables").querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(!demo&&k===i)));
     spec=currentBins();showChart();applyFilter(-1);
     if(animate){enter(map);enter($("histogram"));}
   }
@@ -317,16 +429,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       ring.forEach(([x,y],i)=>{const [px,py]=project(x,y);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});
       ctx.closePath();
     }
-    ctx.fillStyle="#2a4243";ctx.fill("evenodd");
-    ctx.strokeStyle="#f1d099";ctx.lineWidth=activeQuestion==="limite"?3.2:1.45;ctx.stroke();
+    ctx.fillStyle="#293a40";ctx.fill("evenodd");
+    ctx.strokeStyle="#e5ebf4";ctx.lineWidth=activeQuestion==="limite"?3.2:1.45;ctx.stroke();
+    ctx.save();ctx.clip("evenodd");
+    ctx.beginPath();ctx.strokeStyle="#43545b";ctx.lineWidth=.62;
+    for(let x=-h;x<w;x+=8){ctx.moveTo(x,h);ctx.lineTo(x+h,0);}
+    ctx.stroke();ctx.restore();
     const points=[], size=Math.max(1.15,Math.min(3.7,s*.00022));
     rows.forEach((p,i)=>{
       const [x,y]=project(p.x,p.y), v=p.values[variable];
       const t=(v-spec.min)/(spec.max-spec.min||1), on=selected<0||spec.index[i]===selected;
       ctx.globalAlpha=on?1:.15;
-      ctx.fillStyle=selected>=0&&on?"#ffe2ac":ramp(t);
+      ctx.fillStyle=demo?mapColors[spec.index[i]]:selected>=0&&on?"#ffe2ac":ramp(t);
       const d=selected>=0&&on?size*1.09:size;
-      ctx.fillRect(x-d/2,y-d/2,d,d);points.push({x,y,v});
+      ctx.fillRect(x-d/2,y-d/2,d,d);points.push({x,y,v,group:spec.index[i]});
     });
     ctx.globalAlpha=1;
     if(selected>=0 && spec.bins[selected]<=50){
@@ -341,7 +457,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       ctx.stroke();
     }
     $("scale-bar").style.width=Math.max(1,s*500/111000)+"px";
-    map.setAttribute("aria-label","Mapa de "+defs[variable].label.toLowerCase()+" en Monteadentro, de "+val(spec.min)+" a "+val(spec.max)+". "+nf.format(selected<0?rows.length:spec.bins[selected])+" celdas "+(selected<0?"observadas.":"resaltadas."));
+    map.setAttribute("aria-label","Mapa de "+defs[variable].label.toLowerCase()+" en Monteadentro, de "+val(spec.min)+" a "+val(spec.max)+". "+nf.format(selected<0?rows.length:spec.bins[selected])+" celdas "+(selected<0?"observadas.":"resaltadas.")+(demo?" Demostración, no mapa de riesgo. "+(selected>=0?names[selected]+".":"Tres grupos de pendiente descritos en la leyenda."):""));
     drawState={points,w,h};
   }
   function showTip(e) {
@@ -352,7 +468,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       const q=(p.x-x)**2+(p.y-y)**2;if(q<d2){closest=p;d2=q;}
     }
     if(!closest){tip.hidden=true;return;}
-    tip.textContent=defs[variable].label+": "+val(closest.v);
+    tip.textContent=defs[variable].label+": "+val(closest.v)+(demo?" · "+names[closest.group]:"");
     tip.style.left=Math.max(0,Math.min(x,drawState.w-165))+"px";
     tip.style.top=Math.min(drawState.h-10,Math.max(y,52))+"px";
     tip.hidden=false;
@@ -380,8 +496,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       button.setAttribute("aria-pressed",String(button.dataset.question===which));
     }
     const jump=$("jury-jump");jump.hidden=false;
-    jump.href=which==="modelo"?"#roadmap":"#explorar";
-    jump.textContent=which==="modelo"?"Ver el plan ↓":"Ver mapa y gráfica ↓";
+    jump.href=which==="modelo"?"#arquitectura":"#explorar";
+    jump.textContent=which==="modelo"?"Ver arquitectura y validación ↓":"Ver mapa y gráfica ↓";
     let answer;
     if(which==="pendiente"){
       setVariable(1,true);
@@ -395,9 +511,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       const corr=r===null?"": " Con el índice de suelo expuesto (BSI) muestra una correlación de "+new Intl.NumberFormat("es-CO",{maximumFractionDigits:3}).format(r)+".";
       answer="El NDMI ayuda a observar humedad de la vegetación."+corr+" Aún falta comprobar qué índices mejoran la predicción en laderas nuevas.";
     }else if(which==="limite"){
-      setVariable(variable,true);
-      answer="El borde ámbar delimita la vereda Monteadentro según el IDEAM. No delimita un deslizamiento: el reporte de El Piñuela no identifica el punto donde empezó.";
+      setVariable(variable,true,demo);
+      answer="El borde claro delimita la vereda Monteadentro según el IDEAM. No delimita un deslizamiento: el reporte de El Piñuela no identifica el punto donde empezó.";
+    }else if(which==="semaforo"){
+      setVariable(1,true,true);
+      answer="En esta prueba, verde es menor pendiente, amarillo intermedia y rojo mayor. El color ordena una variable observada; aún no identifica lugares seguros, vulnerables ni en alerta.";
     }else{
+      setStage(2);
       if(selected!==-1) applyFilter(-1);
       else draw();
       $("roadmap").open=true;
@@ -405,6 +525,25 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
     }
     $("jury-answer").textContent=answer;
   }
+  const steps=[
+    {text:"El límite IDEAM, el relieve y Sentinel-2 alimentan la cuadrícula. El inventario de eventos se verifica por separado: debe aportar fecha y ubicación del inicio.",href:"#explorar",link:"Ver límite y capas observadas ↑",view:"data"},
+    {text:"Se cruzan los centros de celda con elevación, pendiente, NDVI, NDMI y BSI. La gráfica explora su distribución; aún no demuestra qué variables predicen mejor.",href:"#explorar",link:"Explorar los índices en el mapa ↑",view:"eda"},
+    {text:"El entrenamiento de prueba no valida el piloto. Se requieren eventos verificados, comparaciones en fechas equivalentes y evaluación en laderas no usadas para entrenar. Sin evidencia suficiente no se publica una capa predictiva.",href:"#roadmap",link:"Ver condiciones de validación ↓",view:"validation"},
+    {text:"El visor ya vincula el mapa al gráfico y la leyenda. Cuando exista una evaluación espacial defendible, se podrán mostrar clases de susceptibilidad con fuentes y cobertura.",href:"#explorar",link:"Probar el semáforo de demostración ↑",view:"demo"}
+  ];
+  function setStage(i){
+    const step=steps[i], a=$("stage-link");
+    document.querySelectorAll("[data-stage]").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+    $("stage-text").textContent=step.text;
+    a.href=step.href;a.textContent=step.link;a.dataset.view=step.view;
+  }
+  document.querySelectorAll("[data-stage]").forEach((b,i)=>b.addEventListener("click",()=>setStage(i)));
+  $("stage-link").addEventListener("click",e=>{
+    const view=e.currentTarget.dataset.view;
+    if(view==="validation") {$("roadmap").open=true;return;}
+    if(!rows) return;
+    clearQuestion();setVariable(view==="eda"?3:1,true,view==="demo");
+  });
   function initialize(){
     try {
       data=JSON.parse($("snapshot").textContent);rows=decode(data);
@@ -418,6 +557,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
         const b=document.createElement("button");b.className="control";b.type="button";b.textContent=d.label;
         b.addEventListener("click",()=>{clearQuestion();setVariable(i,true);});$("variables").append(b);
       });
+      $("demo-mode").addEventListener("click",()=>{clearQuestion();setVariable(1,true,true);});
+      $("data-mode").addEventListener("click",()=>{clearQuestion();setVariable(variable,true);});
       $("clear").addEventListener("click",()=>{clearQuestion();applyFilter(-1);});
       for(const button of $("jury").querySelectorAll("[data-question]")) {
         button.addEventListener("click",()=>guide(button.dataset.question));
@@ -425,8 +566,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 14px}
       $("jury").hidden=false;
       viewport.addEventListener("pointermove",showTip);
       viewport.addEventListener("pointerleave",()=>{tip.hidden=true;});
-      for(const id of ["map","legend-wrap","chart-panel"]) $(id).hidden=false;
-      setVariable(1,false);
+      for(const id of ["map","legend-wrap","chart-panel","modes","mode-badge"]) $(id).hidden=false;
+      setVariable(1,false,true);
       if("ResizeObserver" in window) new ResizeObserver(()=>draw()).observe(viewport);
       else window.addEventListener("resize",draw);
       finishLoading();
