@@ -177,22 +177,18 @@ def build_models():
         "ElasticNet": Pipeline([
             ("imputer", SimpleImputer(strategy="median")),
             ("scaler", StandardScaler()),
-            ("classifier", LogisticRegression(
-                ("classifier", LogisticRegression(
+            (
+                "classifier",
+                LogisticRegression(
+                    penalty="elasticnet",
                     solver="saga",
                     l1_ratio=0.5,
                     C=1.0,
                     max_iter=5000,
                     class_weight="balanced",
-                    random_state=RANDOM_STATE,
-                )),
-                solver="saga",
-                l1_ratio=0.5,
-                C=1.0,
-                max_iter=5000,
-                class_weight="balanced",
-                random_state=RANDOM_STATE,
-            )),
+                    random_state=42
+                )
+            )
         ]),
 
         "CatBoost": Pipeline([
