@@ -10,7 +10,11 @@ La [guía de la presentación](docs/alcance-demostracion.md) reúne el alcance, 
 
 El puntaje del modelo, si se publica, expresa susceptibilidad relativa en una escala de 0 a 1. No indica cuándo ocurrirá un deslizamiento ni permite decidir si un camino es seguro. Esta demostración no emite alertas ni reemplaza a las autoridades de gestión del riesgo.
 
-## Generar el visor
+## Vista interactiva para la feria
+
+Descarga [el atlas de Monteadentro](results/maps/geoalerta-feria.html) con **Download raw file** y abre el HTML en tu navegador. Incluye cinco variables ambientales, mapa e histograma conectados y funciona sin conexión. No muestra predicciones. Véanse la [procedencia y decisiones de diseño](docs/diseno-interfaz.md).
+
+## Generar el visor Folium
 
 Desde la raíz del repositorio, con Python instalado:
 
