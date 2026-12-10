@@ -12,6 +12,6 @@ archivo al repo público, verifica su procedencia y su permiso de publicación.
 | `pilot_boundary.geojson` | Límite opcional del piloto en WGS84, con fuente documentada. |
 
 No crear filas de relleno para que el visor muestre una capa. Si faltan datos,
-la vista de referencia se genera igual. Consulta el [contrato](../../docs/contrato-datos.md).
+la vista de referencia se genera igual. Consulta el [contrato](../../docs/data-contract.md).
 
 Las métricas van en [results/metrics/](../../results/metrics/), no en datos procesados.

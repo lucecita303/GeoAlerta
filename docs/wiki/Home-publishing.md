@@ -7,7 +7,7 @@ GeoAlerta IA es un piloto universitario sobre susceptibilidad a deslizamientos e
 - [README e instalación](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/README.md)
 - [Requisitos y alcance (SRS)](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/docs/SRS.md)
 - [Arquitectura](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/docs/methodology.md)
-- [Contrato de intercambio](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/docs/contrato-datos.md)
+- [Contrato de intercambio](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/docs/data-contract.md)
 - [Plan de integración y revisión](https://github.com/lucecita303/GeoAlerta/blob/aura/integracion/docs/work_plan.md)
 
 ## Preguntas frecuentes
