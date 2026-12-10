@@ -11,7 +11,7 @@ UTF-8, separador coma, decimal punto, encabezado exacto y una observación por c
 | `dataset.csv` | `latitude,longitude,block_id,elevation,slope,ndvi,ndmi,bsi,landslide` |
 | `grid.csv` | `latitude,longitude,block_id,elevation,slope,ndvi,ndmi,bsi` |
 | `predictions.csv` | `latitude,longitude,block_id,susceptibility_score` |
-| `metrics.csv` | `model,fold,average_precision,precision,recall,f1,roc_auc` |
+| `results/metrics/metrics.csv` | `model,fold,average_precision,precision,recall,f1,roc_auc` |
 
 | Campo | Tipo y dominio |
 | --- | --- |
