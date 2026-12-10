@@ -1,6 +1,6 @@
 # GeoAlerta IA
 
-Piloto académico de la Feria de Inteligencia Artificial 2026. Estudia la **susceptibilidad a deslizamientos** en la vereda Monteadentro, Pamplona (Norte de Santander), a partir de datos geoespaciales. El entregable de visualización es un mapa HTML navegable generado con Folium.
+Piloto académico de la Feria de Inteligencia Artificial 2026. Estudia la **susceptibilidad a deslizamientos** en la vereda Monteadentro, Pamplona (Norte de Santander), a partir de datos geoespaciales. La vista de feria reúne mapa, gráficas y arquitectura interactiva en un HTML sin conexión. El visor Folium queda como mapa de referencia.
 
 El [informe de gestión de la Alcaldía de Pamplona](https://pamplona-nortedesantander.gov.co/Transparencia/InformesdeGestion/1.%20INFORME%20T%C3%89CNICO%20FINANCIERO%20AVANCE%20PDM%20-%20I%20SEM.2026%20PAMPLONA.pdf#page=83) documenta el seguimiento de un proceso de remoción en masa en Monteadentro. El informe da contexto al piloto; no se usa para inventar coordenadas, fechas de inicio o etiquetas por celda.
 
@@ -12,7 +12,7 @@ El puntaje del modelo, si se publica, expresa susceptibilidad relativa en una es
 
 ## Vista interactiva para la feria
 
-Descarga [el atlas de Monteadentro](results/maps/geoalerta-feria.html) con **Download raw file** y abre el HTML en tu navegador. Incluye cinco variables ambientales, mapa e histograma conectados y funciona sin conexión. No muestra predicciones. Véanse la [procedencia y decisiones de diseño](docs/diseno-interfaz.md).
+Descarga [el atlas de Monteadentro](results/maps/geoalerta-feria.html) con **Download raw file** y abre el HTML en tu navegador. Incluye semáforo didáctico de pendiente, cinco variables ambientales, gráfica enlazada, preguntas del jurado y un diagrama que abre la evidencia de cada etapa. El semáforo no muestra riesgo ni predicciones. Véanse la [procedencia y decisiones de diseño](docs/diseno-interfaz.md).
 
 ## Generar el visor Folium
 
