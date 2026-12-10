@@ -14,6 +14,15 @@ Consulta de las fuentes: 2026-12-10. Revisar los términos de redistribución de
 
 ## Estado para el pipeline
 
-grid.csv tiene ocho columnas y dataset.csv el mismo encabezado más landslide. El dataset tiene 0 positivos y 0 muestras de comparación. En la búsqueda previa las capas 1, 3, 5 y 7 de [SIMMA](https://srvags.sgc.gov.co/arcgis/rest/services/SIMMA/Capas_Principales/MapServer) devolvieron cero candidatos para el rectángulo del piloto. La primera observación y el contorno verificable de cada evento siguen pendientes. La escena tampoco está confirmada como previa a los eventos. No hay predicciones ni métricas de validación.
+grid.csv tiene ocho columnas y dataset.csv el mismo encabezado más landslide. Dataset preliminar actualizado con cinco positivos aproximados y cinco muestras de comparación. Consultar el apartado Dataset preliminar de Pamplona para la hackatón. En la búsqueda previa las capas 1, 3, 5 y 7 de [SIMMA](https://srvags.sgc.gov.co/arcgis/rest/services/SIMMA/Capas_Principales/MapServer) devolvieron cero candidatos para el rectángulo del piloto. Las ubicaciones positivas son celdas de reporte aproximadas de Pamplona y los controles son de Monteadentro. No hay predicciones ni métricas de validación.
 
-Javier puede probar lectura, tipos, rangos, selección de los cinco predictores y agrupación por block_id. Antes de ajustar modelos, incorporar etiquetas abiertas verificables y muestras de comparación justificadas, agrupar eventos completos, revisar fechas y contar eventos y ambas clases por partición. Las coordenadas y block_id se excluyen de X.
+Javier puede probar lectura, tipos, rangos, selección de los cinco predictores y agrupación por block_id. Agrupar eventos completos y revisar conteos por fold. Hay tres grupos positivos independientes, por lo que la evaluación espacial es solo exploratoria. Las coordenadas y block_id se excluyen de X.
+
+## Dataset preliminar de Pamplona para la hackatón
+
+Se añadieron cinco positivos aproximados: la celda de 30 m que contiene cada coordenada reportada por SIMMA en los eventos 66371, 66392, 66415, 67429 y 67519. La etiqueta positiva significa “celda cercana a una ubicación reportada de deslizamiento”, no una delimitación confirmada de la cicatriz. Los reportes 66371, 66392 y 66415 comparten el bloque provisional PAM_R5505_PR70_71.
+
+Se añadieron cinco celdas de comparación tomadas de grid.csv dentro de Monteadentro, con sus predictores válidos y distintas zonas. Son muestras sin evento registrado en los inventarios consultados, no áreas verificadas como estables. Su ubicación está en Monteadentro, mientras que los positivos cubren Pamplona, así que las diferencias geográficas y de fecha pueden afectar el ajuste. Interpretar las métricas como demostración exploratoria de hackatón, no como validación de desempeño predictivo.
+
+Los predictores de los positivos corresponden a imágenes Sentinel-2 anteriores a las fechas de evento. Las muestras de comparación usan la escena del piloto del 21/09/2025. Se conserva esta asimetría temporal porque el objetivo del conjunto es una demostración rápida de compatibilidad con el pipeline, y debe describirse al presentar resultados.
+
