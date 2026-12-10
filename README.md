@@ -19,12 +19,12 @@ python -m pip install -r requirements.txt
 python -m geoalerta.visor
 ```
 
-Abre `artifacts/geoalerta.html` en el navegador. También puedes descargar el [HTML de referencia generado](artifacts/geoalerta.html) desde GitHub con **Download raw file**. Sin CSV de predicciones, el visor muestra una vista municipal de referencia, con el límite del piloto solo si hay un GeoJSON validado. Las teselas y los recursos que carga el mapa pueden requerir conexión a internet. Consulta `python -m geoalerta.visor --help` para las opciones de ejecución.
+Abre `results/maps/geoalerta.html` en el navegador. También puedes descargar el [HTML de referencia generado](results/maps/geoalerta.html) desde GitHub con **Download raw file**. Sin CSV de predicciones, el visor muestra una vista municipal de referencia, con el límite del piloto solo si hay un GeoJSON validado. Las teselas y los recursos que carga el mapa pueden requerir conexión a internet. Consulta `python -m geoalerta.visor --help` para las opciones de ejecución.
 
 La ruta de intercambio acordada es `data/processed/`. Para indicar rutas explícitas:
 
 ```bash
-python -m geoalerta.visor --predictions data/processed/predictions.csv --metadata data/processed/metadata.md --boundary data/processed/pilot_boundary.geojson --output artifacts/geoalerta.html
+python -m geoalerta.visor --predictions data/processed/predictions.csv --metadata data/processed/metadata.md --boundary data/processed/pilot_boundary.geojson --output results/maps/geoalerta.html
 ```
 
 Incluye `--boundary` solo si tienes un GeoJSON validado. Cuando existe `predictions.csv`, se exige `metadata.md` no vacío y en UTF-8. El programa verifica estructura y presencia; el equipo verifica procedencia, calidad y autorización de publicación.
@@ -42,13 +42,19 @@ No copies archivos de fuentes restringidas al repositorio público. Conserva la 
 
 | Ruta | Uso |
 | --- | --- |
-| [SRS.md](SRS.md) | Alcance, requisitos y criterios de aceptación. |
-| [docs/arquitectura.md](docs/arquitectura.md) | Flujo de datos, separación entre componentes y manejo de fallos. |
-| [docs/contrato-datos.md](docs/contrato-datos.md) | Encabezados y validaciones de intercambio. |
-| [docs/plan-trabajo.md](docs/plan-trabajo.md) | Responsables por frente y orden de integración. |
-| [docs/wiki/Home.md](docs/wiki/Home.md) | Contenido base de la wiki, versionado con el proyecto. |
-| `data/processed/` | Entradas y salidas CSV, metadatos y límite opcional. |
-| `notebooks/` | Candidatos de análisis exploratorio y entrenamiento cuando estén disponibles. |
-| `artifacts/` | Mapa generado y resultados aprobados para la demostración. |
+| [data/raw/](data/raw/) | Fuentes originales locales; no se suben al repositorio por defecto. |
+| [data/processed/](data/processed/) | Dataset, cuadrícula, metadatos y predicciones según el contrato. |
+| [notebooks/](notebooks/) | Secuencia 01–08. El 08 ejecuta el visor; 01–07 son plantillas de integración. |
+| [models/](models/) | Modelo final e información de la corrida, cuando estén validados. |
+| [results/figures/](results/figures/) | Gráficas exploratorias y de evaluación. |
+| [results/metrics/](results/metrics/) | Evaluación espacial por modelo y fold. |
+| [results/maps/](results/maps/) | HTML de referencia y mapas verificados. |
+| [docs/SRS.md](docs/SRS.md) · [methodology](docs/methodology.md) · [references](docs/references.md) · [work plan](docs/work_plan.md) | Requisitos, método, fuentes y coordinación. |
+| [Contrato de datos](docs/contrato-datos.md) · [Wiki](docs/wiki/Home.md) | Acuerdos del equipo y guía rápida. |
+| [geoalerta/](geoalerta/) · [tests/](tests/) | Código reutilizable del visor y sus pruebas. |
+
+Para abrir los cuadernos, usa Jupyter o VS Code con un kernel de Python que
+tenga instaladas las dependencias del proyecto. No es necesario instalar
+Jupyter para generar el HTML desde la terminal.
 
 **Método previsto.** Alinear datos de relieve y Sentinel-2 a una cuadrícula común; agrupar celdas por ladera o bloque; comparar regresión logística con ElasticNet y CatBoost usando validación espacial. Si no hay suficientes bloques independientes con ambas clases, no presentar métricas de generalización.
