@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from geoalerta.visor import HEADER, escribir_visor, leer_limite, leer_predicciones, main
+from geoalerta.viewer import HEADER, escribir_visor, leer_limite, leer_predicciones, main
 
 
 class TestVisor(unittest.TestCase):

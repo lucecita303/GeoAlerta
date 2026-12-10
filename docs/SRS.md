@@ -14,7 +14,7 @@ Preparar una demostración reproducible que permita examinar una capa de suscept
 
 | ID | Requisito | Evidencia de aceptación |
 | --- | --- | --- |
-| RF-01 | Generar un HTML a partir de un CSV que cumpla el [contrato de predicciones](contrato-datos.md). | Un CSV válido con metadatos no vacíos en UTF-8 genera un HTML con puntuaciones sin modificar los insumos. |
+| RF-01 | Generar un HTML a partir de un CSV que cumpla el [contrato de predicciones](data-contract.md). | Un CSV válido con metadatos no vacíos en UTF-8 genera un HTML con puntuaciones sin modificar los insumos. |
 | RF-02 | Validar el esquema y las celdas antes de visualizar. | Un archivo con columnas incorrectas, coordenadas fuera de rango, bloque vacío, registros duplicados o puntuación inválida no se presenta como resultado válido. |
 | RF-03 | Mostrar la zona de referencia y, cuando se dispone de él, un límite piloto validado. | Sin GeoJSON, el mapa no dibuja un límite supuesto. Con un GeoJSON válido, se visualiza una capa diferenciada de las puntuaciones. |
 | RF-04 | Explicar la escala de susceptibilidad y las limitaciones dentro del mapa. | La leyenda distingue una puntuación de una alerta; el mapa hace visible la advertencia de uso académico. |

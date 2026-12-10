@@ -1,0 +1,18 @@
+﻿id_simma,ficha,estado,fecha_evento,lat_ficha,lon_ficha,sitio,referencia,notas,fuente,confianza_fecha,latitude,longitude,block_id,elevation,slope,escena,fecha_imagen,dias_previos,scl,ndvi,ndmi,bsi,evidencia_espacial,grid_block_id
+66371,https://simma.sgc.gov.co/simma/api/catalogo/66371,predictores disponibles,2023-04-24,7.377,-72.637,Sobre vía,"Pamplona – Los Patios
+Km 70 + 000 
+Via 5505",Cierre total de la vía por deslizamiento,Invias,Exacta,7.376899137237521,-72.6370702091562,PAM_R5505_PR70_71,2290.115234375,49.12858581542969,S2A_18NYP_20230321_0_L2A,2023-03-21,34,5,0.32192339038304807,-0.1454162276080084,0.15526518063028438,,B1268_1360
+66392,https://simma.sgc.gov.co/simma/api/catalogo/66392,predictores disponibles,2023-05-15,7.375722222222222,-72.638,Sobre vía,"Pamplona – Los Patios Via 5505  
+Km 70 + 700",Cierre total de la vía por deslizamiento,Invias,Exacta,7.37581887661854,-72.63789077777224,PAM_R5505_PR70_71,2258.862060546875,8.547107696533203,S2A_18NYP_20230321_0_L2A,2023-03-21,55,5,0.3891891891891891,0.04577822990844351,0.0019823391602090783,,B1267_1359
+66415,https://simma.sgc.gov.co/simma/api/catalogo/66415,predictores disponibles,2023-05-22,7.377,-72.634,Sobre vía,"Chichira Via 5505  
+Km 70 + 700",Cierre total entre el (PR70 y PR71) por seguridad vial.,Invias,Exacta,7.376883324985632,-72.6340825585602,PAM_R5505_PR70_71,2207.688720703125,13.608161926269531,S2B_18NYP_20230425_0_L2A,2023-04-25,27,4,0.8266159695817492,0.3355574089519044,-0.31330679213415374,,B1268_1360
+67429,https://simma.sgc.gov.co/simma/api/catalogo/67429,predictores disponibles,2024-04-20,7.3629999999999995,-72.69500000000001,Sobe vía.,"Cuestaboba - Pamplona
+Km 95 + 400  
+vía 6603","vía 6603  
+DITRA
+Cierre total de la vía por el deslizamiento y caída de material vegetal sobre la calzada, donde lamentablemente queda una persona atrapada. Al sitio arriba una ambulancia, donde se encontró la persona sin signos vitales declarando su fallecimiento. 
+https://www.invias.gov.co/index.php/cierres-viales",Invias,Exacta,7.363101404608408,-72.69499620487836,B1257_1357,3081.644287109375,22.734378814697266,S2B_18NYP_20240320_0_L2A,2024-03-20,31,4,0.4626865671641791,0.09288334556126188,-0.04035295383622074,,B1257_1357
+67519,https://simma.sgc.gov.co/simma/api/catalogo/67519,predictores disponibles,2024-06-05,7.274,-72.586,Sobre vía,"La Legía – Saravena - Panplona
+Km 8+800  a 830  
+Vía 6604","Vía 6604 INVIAS.
+Cierre total de la vía por el deslizamiento de material sobre la calzada, debido a las fuertes lluvias fallaron las obras de estabilización de talud superior.",Invias,Exacta,7.274135072329732,-72.58601810252742,B1277_1341,1995.2393798828125,40.83203887939453,S2A_18NYP_20240514_0_L2A,2024-05-14,22,5,0.3407489803485354,-0.006183866978150342,0.01711079943899019,,B1277_1341
