@@ -1,6 +1,6 @@
 # Intercambio de entregables
 
-Este directorio define rutas, no contiene datos observados. Antes de agregar un
+Entrega preliminar de Monteadentro. grid.csv contiene predictores observados y derivados; dataset.csv contiene únicamente el encabezado. Consultar metadata.md para cobertura, procedencia y estado de las etiquetas. Antes de agregar un
 archivo al repo público, verifica su procedencia y su permiso de publicación.
 
 | Archivo | Qué recibe el equipo |

@@ -10,6 +10,12 @@ El visor y la documentación pueden revisarse antes de recibir los datos. Las pr
 
 El puntaje del modelo, si se publica, expresa susceptibilidad relativa en una escala de 0 a 1. No indica cuándo ocurrirá un deslizamiento ni permite decidir si un camino es seguro. Esta demostración no emite alertas ni reemplaza a las autoridades de gestión del riesgo.
 
+## Entrega de datos de Monteadentro
+
+La [entrega de Felipe](data/processed/metadata.md) incluye 4.804 celdas válidas y 39 bloques provisionales. Javier puede verificar el esquema y cargar los predictores. Las etiquetas de entrenamiento y la validación de la independencia de los bloques siguen pendientes.
+
+Ejecutar los cuadernos 01, 02 y 03 en orden con el entorno geoalerta-datos descrito en 01. Los originales se descargan en data/raw/monteadentro/. El cuaderno 02 audita los archivos y genera la entrega contractual; el 03 guarda mapas RGB, máscara SCL y cobertura por sector. El [comparativo preliminar](notebooks/preliminar/comparativo_con_tiempos.ipynb) utiliza su propio environment.yml y datos sintéticos para probar los modelos.
+
 ## Generar el visor
 
 Desde la raíz del repositorio, con Python instalado:
