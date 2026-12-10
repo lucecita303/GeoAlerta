@@ -6,7 +6,7 @@ El [informe de gestión de la Alcaldía de Pamplona](https://pamplona-nortedesan
 
 ## Estado de la entrega
 
-El visor y la documentación pueden revisarse antes de recibir los datos. Las predicciones, el límite de la ladera y los resultados de evaluación se incorporan solo al contar con insumos trazables. **Si no hay predicciones verificadas, se presenta el mapa base y la metodología pendiente de validación.** El mapa base no muestra una zona clasificada.
+La [guía de la presentación](docs/alcance-demostracion.md) reúne el alcance, las funcionalidades previstas, las coordenadas del perímetro de referencia y los enlaces a los insumos del equipo. Hay una cuadrícula ambiental y un análisis exploratorio; aún faltan etiquetas verificadas para entrenar y evaluar el modelo del piloto. El mapa base no muestra una zona clasificada.
 
 El puntaje del modelo, si se publica, expresa susceptibilidad relativa en una escala de 0 a 1. No indica cuándo ocurrirá un deslizamiento ni permite decidir si un camino es seguro. Esta demostración no emite alertas ni reemplaza a las autoridades de gestión del riesgo.
 
@@ -43,7 +43,7 @@ No copies archivos de fuentes restringidas al repositorio público. Conserva la 
 | --- | --- |
 | [data/raw/](data/raw/) | Fuentes originales locales; no se suben al repositorio por defecto. |
 | [data/processed/](data/processed/) | Dataset, cuadrícula, metadatos y predicciones según el contrato. |
-| [notebooks/](notebooks/) | Secuencia 01–08. El 08 ejecuta el visor; 01–07 son plantillas de integración. |
+| [notebooks/](notebooks/) | Secuencia 01–08 para integración. El 08 ejecuta el visor; el [EDA ambiental](notebooks/EDA.ipynb) está disponible por separado. |
 | [models/](models/) | Modelo final e información de la corrida, cuando estén validados. |
 | [results/figures/](results/figures/) | Gráficas exploratorias y de evaluación. |
 | [results/metrics/](results/metrics/) | Evaluación espacial por modelo y fold. |
@@ -56,4 +56,4 @@ Para abrir los cuadernos, usa Jupyter o VS Code con un kernel de Python que
 tenga instaladas las dependencias del proyecto. No es necesario instalar
 Jupyter para generar el HTML desde la terminal.
 
-**Método previsto.** Alinear datos de relieve y Sentinel-2 a una cuadrícula común; agrupar celdas por ladera o bloque; comparar regresión logística con ElasticNet y CatBoost usando validación espacial. Si no hay suficientes bloques independientes con ambas clases, no presentar métricas de generalización.
+**Método previsto.** Alinear datos de relieve y Sentinel-2 a una cuadrícula común; agrupar celdas por ladera o bloque; comparar regresión logística con ElasticNet, XGBoost y CatBoost usando validación espacial. Si no hay suficientes bloques independientes con ambas clases, no presentar métricas de generalización.
