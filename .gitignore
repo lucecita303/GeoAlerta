@@ -1,3 +1,15 @@
+# Entorno virtual
+.venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Archivos temporales de Jupyter
+.ipynb_checkpoints/
+
+# Variables de entorno
+.env
 __pycache__/
 *.py[cod]
 .venv/
