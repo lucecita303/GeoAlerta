@@ -7,7 +7,8 @@ flowchart LR
     F["Fuentes y delimitación verificable"] --> P["Alineación, índices y etiquetas"]
     P --> D["dataset.csv + metadata.md"]
     P --> G["grid.csv"]
-    D --> E["EDA y variables candidatas"]
+    G --> E["EDA y variables candidatas"]
+    D -. "clases cuando haya etiquetas" .-> E
     D --> T["Entrenamiento y evaluación por bloques"]
     E --> T
     T --> M["results/metrics/ + models/"]
@@ -26,7 +27,7 @@ flowchart LR
 | --- | --- | --- |
 | Datos | Máscara de nubes/sombras, imágenes anteriores al evento, misma cuadrícula métrica; exportar centros WGS84. | Dataset y cuadrícula separados; procedencia y recuentos en metadatos. |
 | Análisis | Explorar faltantes, desbalance, correlación y PCA; tomar sus resultados como hipótesis. | Notebook, figuras y variables candidatas para ablación. |
-| Entrenamiento | Comparar regresión logística con ElasticNet y CatBoost; separar laderas/bloques completos con `GroupKFold`. | Métricas por fold, modelo y puntuaciones de la cuadrícula. |
+| Entrenamiento | Comparar regresión logística con ElasticNet, XGBoost y CatBoost; separar laderas/bloques completos con `GroupKFold`. | Métricas por fold, modelo y puntuaciones de la cuadrícula. |
 | Visualización | Leer resultados del pipeline y distinguir límite, contexto y capa de puntuaciones; no dibujar datos no confirmados. | HTML de referencia sin datos o HTML con resultados trazables. |
 | Comunicación | Mostrar el estado real de las fuentes y la validación. | Presentación y guion reproducible de la demostración. |
 
@@ -52,9 +53,8 @@ flowchart LR
    para entrenamiento y alinear capas a una cuadrícula común.
 2. **03–05 · Exploración.** Revisar nulos y desbalance. Explorar variables y PCA
    sin usar la partición de prueba para ajustar ninguna transformación.
-3. **06–07 · Modelo.** Comparar regresión logística ElasticNet y CatBoost
-   con validación por bloques espaciales. Publicar métricas junto al identificador
-   de la corrida; no mostrar métricas de particiones no evaluables.
+3. **06–07 · Modelo.** Comparar regresión logística con ElasticNet, XGBoost y CatBoost
+   con validación por bloques espaciales. Publicar Average Precision (AP), precisión, recall, F1 y ROC-AUC por partición, junto al identificador de la corrida. Separar eventos completos; comprobar ambas clases en entrenamiento y prueba. Ajustar umbrales o parada temprana sin usar la ladera reservada para evaluación.
 4. **08 · Visor.** Cruzar coordenadas y bloque de las predicciones con `grid.csv`
    antes de presentar puntuaciones. Conservar el HTML de referencia sin datos
    como respaldo y generar otra salida para resultados verificados.
