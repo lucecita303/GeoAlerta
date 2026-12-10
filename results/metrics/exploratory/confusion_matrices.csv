@@ -1,0 +1,4 @@
+model,true_negative,false_positive,false_negative,true_positive
+CatBoost,2,3,2,3
+ElasticNet,2,3,2,3
+XGBoost,1,4,3,2
