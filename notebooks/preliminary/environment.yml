@@ -1,0 +1,14 @@
+name: feria-deslizamientos
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jupyterlab=4
+  - ipykernel
+  - numpy=1.26.4
+  - pandas=2
+  - scikit-learn=1.6
+  - py-xgboost=2.1
+
+  - catboost=1.2
+  - scipy=1.13.1
