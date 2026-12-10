@@ -14,6 +14,7 @@ from branca.element import Element
 
 
 HEADER = ("latitude", "longitude", "block_id", "susceptibility_score")
+SALIDA_PREDETERMINADA = Path("results/maps/geoalerta.html")
 PAMPLONA = (7 + 23 / 60, -72 - 39 / 60)
 PLAN = (
     "https://www.pamplona-nortedesantander.gov.co/Transparencia/Normatividad/"
@@ -288,7 +289,7 @@ def main(argv=None):
     parser.add_argument("--predictions", type=Path, default="data/processed/predictions.csv")
     parser.add_argument("--metadata", type=Path, default="data/processed/metadata.md")
     parser.add_argument("--boundary", type=Path, default="data/processed/pilot_boundary.geojson")
-    parser.add_argument("--output", type=Path, default="artifacts/geoalerta.html")
+    parser.add_argument("--output", type=Path, default=SALIDA_PREDETERMINADA)
     parser.add_argument("--strict", action="store_true", help="exigir predicciones")
     args = parser.parse_args(argv)
     try:
