@@ -5,10 +5,10 @@ GeoAlerta IA es un piloto universitario sobre susceptibilidad a deslizamientos e
 ## Empieza aquí
 
 - [README e instalación](../../README.md)
-- [Requisitos y alcance (SRS)](../../SRS.md)
-- [Arquitectura](../arquitectura.md)
+- [Requisitos y alcance (SRS)](../SRS.md)
+- [Arquitectura](../methodology.md)
 - [Contrato de intercambio](../contrato-datos.md)
-- [Plan de integración y revisión](../plan-trabajo.md)
+- [Plan de integración y revisión](../work_plan.md)
 
 El archivo [Home-publicacion.md](Home-publicacion.md) tiene enlaces absolutos para copiar su contenido como página inicial de la Wiki de GitHub después de incorporar los documentos a `main`.
 
